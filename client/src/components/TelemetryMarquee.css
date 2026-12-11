@@ -7,9 +7,18 @@
   z-index: 4;
   overflow: hidden;
   padding: 0.65rem 0;
-  border-top: 1px solid rgb(255 255 255 / 15%);
+  border-top: 1px solid rgb(250 204 21 / 30%);
   background: rgb(8 11 18 / 92%);
   color: #facc15;
+}
+
+.telemetry-marquee__accessible {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 .telemetry-marquee__track {
@@ -19,12 +28,11 @@
 }
 
 .telemetry-marquee__track span {
-  flex: 0 0 auto;
-  padding-right: 3rem;
+  flex: none;
+  padding-right: 2rem;
   font-size: 0.7rem;
   font-weight: 800;
   letter-spacing: 0.12em;
-  white-space: nowrap;
 }
 
 @keyframes telemetry-marquee-scroll {
@@ -37,27 +45,14 @@
   }
 }
 
-.visually-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  clip-path: inset(50%);
-}
-
 @media (prefers-reduced-motion: reduce) {
   .telemetry-marquee__track {
     animation: none;
     width: 100%;
+    justify-content: center;
   }
 
   .telemetry-marquee__track span:nth-child(2) {
     display: none;
-  }
-
-  .telemetry-marquee__track span:first-child {
-    white-space: normal;
   }
 }

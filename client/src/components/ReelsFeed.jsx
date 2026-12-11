@@ -7,6 +7,8 @@ import './ReelsFeed.css'
 import { ReelAudioButton } from './ReelAudioButton.jsx'
 import { TelemetryMarquee } from './TelemetryMarquee.jsx'
 
+import './TelemetryMarquee.css'
+
 export function ReelsFeed({ clips = evidenceClips }) {
   const [player, setPlayer] = useState('all')
   const [stage, setStage] = useState('all')

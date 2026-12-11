@@ -132,3 +132,12 @@
   outline: 3px solid #facc15;
   outline-offset: 3px;
 }
+
+.reel-card__caption {
+  padding-bottom: 5rem;
+}
+
+.reel-card:focus-within {
+  outline: 2px solid #facc15;
+  outline-offset: -2px;
+}
