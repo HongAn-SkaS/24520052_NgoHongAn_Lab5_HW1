@@ -2,6 +2,7 @@
 import { useEffect, useRef } from 'react'
 import { evidenceClips } from '../data/evidenceClips.js'
 import './ReelsFeed.css'
+import { RecoilTelemetryHud } from './RecoilTelemetryHud.jsx'
 
 export function ReelsFeed({ clips = evidenceClips }) {
   const videoRefs = useRef(new Map())
@@ -82,6 +83,12 @@ export function ReelsFeed({ clips = evidenceClips }) {
                 </p>
               </figcaption>
             </figure>
+            {clip.telemetry && (
+  <RecoilTelemetryHud
+    telemetry={clip.telemetry}
+    zone={clip.zone}
+  />
+)}
           </article>
         ))}
       </section>
