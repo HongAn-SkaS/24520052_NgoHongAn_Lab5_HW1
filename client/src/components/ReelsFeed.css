@@ -104,3 +104,31 @@
   color: #f8fafc;
   text-align: center;
 }
+
+
+
+.reel-audio-button {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  z-index: 3;
+  min-width: 5rem;
+  padding: 0.55rem 0.85rem;
+  border: 1px solid rgb(255 255 255 / 35%);
+  border-radius: 999px;
+  background: rgb(8 11 18 / 85%);
+  color: #f8fafc;
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.reel-audio-button:hover {
+  background: #334155;
+}
+
+.reel-audio-button:focus-visible {
+  outline: 3px solid #facc15;
+  outline-offset: 3px;
+}

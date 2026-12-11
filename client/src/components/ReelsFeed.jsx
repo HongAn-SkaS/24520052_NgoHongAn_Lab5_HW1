@@ -4,6 +4,8 @@ import { evidenceClips } from '../data/evidenceClips.js'
 import { EvidenceFilters } from './EvidenceFilters.jsx'
 import { RecoilTelemetryHud } from './RecoilTelemetryHud.jsx'
 import './ReelsFeed.css'
+import { ReelAudioButton } from './ReelAudioButton.jsx'
+import { TelemetryMarquee } from './TelemetryMarquee.jsx'
 
 export function ReelsFeed({ clips = evidenceClips }) {
   const [player, setPlayer] = useState('all')
@@ -104,6 +106,9 @@ export function ReelsFeed({ clips = evidenceClips }) {
                   preload="metadata"
                   aria-label={clip.title}
                 />
+                <ReelAudioButton
+  getVideo={() => videoRefs.current.get(clip._id)}
+/>
 
                 <figcaption className="reel-card__caption">
                   <p className="reel-card__eyebrow">
@@ -124,6 +129,7 @@ export function ReelsFeed({ clips = evidenceClips }) {
                   zone={clip.zone}
                 />
               )}
+              <TelemetryMarquee />
             </article>
           ))
         )}
