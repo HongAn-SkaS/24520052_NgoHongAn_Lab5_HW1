@@ -1,11 +1,27 @@
 
-import { useEffect, useRef } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { evidenceClips } from '../data/evidenceClips.js'
-import './ReelsFeed.css'
+import { EvidenceFilters } from './EvidenceFilters.jsx'
 import { RecoilTelemetryHud } from './RecoilTelemetryHud.jsx'
+import './ReelsFeed.css'
 
 export function ReelsFeed({ clips = evidenceClips }) {
+  const [player, setPlayer] = useState('all')
+  const [stage, setStage] = useState('all')
   const videoRefs = useRef(new Map())
+
+  const filteredClips = useMemo(
+    () => clips.filter((clip) => {
+      const matchesPlayer =
+        player === 'all' || clip.playerTag === player
+
+      const matchesStage =
+        stage === 'all' || clip.tournamentStage === stage
+
+      return matchesPlayer && matchesStage
+    }),
+    [clips, player, stage],
+  )
 
   useEffect(() => {
     const videos = [...videoRefs.current.values()]
@@ -28,9 +44,7 @@ export function ReelsFeed({ clips = evidenceClips }) {
           }
         })
       },
-      {
-        threshold: [0, 0.75, 1],
-      },
+      { threshold: [0, 0.75, 1] },
     )
 
     videos.forEach((video) => observer.observe(video))
@@ -39,58 +53,80 @@ export function ReelsFeed({ clips = evidenceClips }) {
       observer.disconnect()
       videos.forEach((video) => video.pause())
     }
-  }, [clips])
+  }, [filteredClips])
 
   return (
     <main className="reels-feed">
+      <EvidenceFilters
+        player={player}
+        stage={stage}
+        onPlayerChange={setPlayer}
+        onStageChange={setStage}
+      />
+
+      <p
+        className="reels-feed__result-count"
+        role="status"
+        aria-live="polite"
+      >
+        {filteredClips.length} evidence clips found
+      </p>
+
       <section
         className="reels-feed__list"
         aria-label="Evidence reels"
       >
-        {clips.map((clip) => (
-          <article
-            className="reel-card"
-            key={clip._id}
-          >
-            <figure className="reel-card__media">
-              <video
-                ref={(node) => {
-                  if (node) {
-                    videoRefs.current.set(clip._id, node)
-                  } else {
-                    videoRefs.current.delete(clip._id)
-                  }
-                }}
-                className="reel-card__video"
-                src={clip.videoUrl}
-                poster={clip.thumbnailUrl}
-                muted
-                loop
-                playsInline
-                preload="metadata"
-                aria-label={clip.title}
-              />
+        {filteredClips.length === 0 ? (
+          <p className="reels-feed__empty">
+            No evidence clips match the selected filters.
+          </p>
+        ) : (
+          filteredClips.map((clip) => (
+            <article
+              className="reel-card"
+              key={clip._id}
+            >
+              <figure className="reel-card__media">
+                <video
+                  ref={(node) => {
+                    if (node) {
+                      videoRefs.current.set(clip._id, node)
+                    } else {
+                      videoRefs.current.delete(clip._id)
+                    }
+                  }}
+                  className="reel-card__video"
+                  src={clip.videoUrl}
+                  poster={clip.thumbnailUrl}
+                  muted
+                  loop
+                  playsInline
+                  preload="metadata"
+                  aria-label={clip.title}
+                />
 
-              <figcaption className="reel-card__caption">
-                <p className="reel-card__eyebrow">
-                  {clip.tournamentStage}
-                </p>
+                <figcaption className="reel-card__caption">
+                  <p className="reel-card__eyebrow">
+                    {clip.tournamentStage}
+                  </p>
 
-                <h2>{clip.title}</h2>
+                  <h2>{clip.title}</h2>
 
-                <p>
-                  Player: <strong>{clip.playerTag}</strong>
-                </p>
-              </figcaption>
-            </figure>
-            {clip.telemetry && (
-  <RecoilTelemetryHud
-    telemetry={clip.telemetry}
-    zone={clip.zone}
-  />
-)}
-          </article>
-        ))}
+                  <p>
+                    Player: <strong>{clip.playerTag}</strong>
+                  </p>
+                </figcaption>
+              </figure>
+
+              {clip.telemetry && (
+                <RecoilTelemetryHud
+                  telemetry={clip.telemetry}
+                  zone={clip.zone}
+                />
+              )}
+            </article>
+          ))
+        )}
       </section>
     </main>
   )

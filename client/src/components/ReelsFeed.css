@@ -81,3 +81,26 @@
     scroll-behavior: auto;
   }
 }
+
+
+.reels-feed__result-count {
+  position: absolute;
+  top: 8.5rem;
+  left: 1rem;
+  z-index: 2;
+  margin: 0;
+  padding: 0.35rem 0.6rem;
+  border-radius: 0.4rem;
+  background: rgb(8 11 18 / 78%);
+  color: #e2e8f0;
+  font-size: 0.75rem;
+}
+
+.reels-feed__empty {
+  display: grid;
+  min-height: 100%;
+  place-items: center;
+  padding: 2rem;
+  color: #f8fafc;
+  text-align: center;
+}
