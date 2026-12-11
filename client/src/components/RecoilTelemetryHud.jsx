@@ -7,9 +7,9 @@ import {
 import './RecoilTelemetryHud.css'
 
 const REGIONAL_BASELINES = Object.freeze({
-  'VN-NORTH': 12,
-  'VN-SOUTH': 11,
-  'VN-CENTRAL': 10,
+  Erangel: 1.0,
+  Miramar: 1.5,
+  Sanhok: 1.2,
 })
 
 function getRegionalVariance(verticalRecoilDeg, zone) {
