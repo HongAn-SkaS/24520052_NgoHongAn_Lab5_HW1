@@ -1,0 +1,83 @@
+
+.reels-feed {
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  background: #080b12;
+  color: #f8fafc;
+}
+
+.reels-feed__list {
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  scroll-snap-type: y mandatory;
+  scrollbar-width: none;
+}
+
+.reels-feed__list::-webkit-scrollbar {
+  display: none;
+}
+
+.reel-card {
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  min-height: 100dvh;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  overflow: hidden;
+  background: #111827;
+}
+
+.reel-card__media {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+.reel-card__video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: #111827;
+}
+
+.reel-card__caption {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 1;
+  padding: 5rem 1.5rem 2rem;
+  background: linear-gradient(
+    transparent,
+    rgb(0 0 0 / 88%)
+  );
+}
+
+.reel-card__eyebrow {
+  color: #facc15;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.reel-card__caption h2 {
+  max-width: 42rem;
+  margin: 0.5rem 0;
+  font-size: clamp(1.5rem, 4vw, 2.5rem);
+}
+
+.reel-card__caption p {
+  margin-bottom: 0.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reels-feed__list {
+    scroll-behavior: auto;
+  }
+}
